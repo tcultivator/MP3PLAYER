@@ -4,67 +4,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Keep your Bootstrap for icons if needed, but we will style over it -->
+    <!-- Replace the old Bootstrap 3 link with this -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="stylesheet" href="style.css">
-    <title>Audio Player</title>
+    <title>Modern Audio Player</title>
 </head>
 
 <body>
-    <div class="content">
-        <div class="mp3Icon">
-            <img src="src/mp3Icon.png" alt="" id="icon">
 
-        </div>
-        <label id="musicName">Music Name</label>
-        <audio id="audio"></audio>
-        <input class="form-range-control" id="duration" type="range">
-        <div class="buttons">
-            <button onclick="repeat()"><span id="repeat" class="glyphicon glyphicon-repeat"></span></button>
-            <button><span class="glyphicon glyphicon-backward"></span></button>
-            <button onclick="playBtn()" id="playBtn" disabled><span class="glyphicon glyphicon-play"></span></button>
-
-            <button><span class="glyphicon glyphicon-forward"></span></button>
-            <button onclick="songList()"> <span class="glyphicon glyphicon-list"></button>
-
-
-        </div>
-
-
-        <div id="songlist">
-            <div class="div1">
-                <label for="">Song List</label>
-                <button onclick="songList()"> <span class="glyphicon glyphicon-list"></button>
+    <div class="main-container">
+        <div class="player-card">
+            <div class="mp3Icon">
+                <img src="src/mp3Icon.png" alt="Album Art" id="icon">
             </div>
 
-            <div>
-                <li onclick="selectSong('src/multo.mp3')">Multo</li>
-                <li onclick="selectSong('src/kalimutanKa.mp3')">Kalimutan Ka</li>
+            <div class="info">
+                <h2 id="musicName">Music Name</h2>
+                <p class="artist-name">Unknown Artist</p>
             </div>
 
-        </div>
+            <audio id="audio"></audio>
 
+            <div class="progress-container">
+                <input class="modern-range" id="duration" type="range" value="0" min="0" max="100">
+            </div>
 
-        <div id="popup">
-            <div>
-                <label id="popupContent" for=""></label>
+            <div class="buttons">
+                <button class="btn-secondary" onclick="repeat()" title="Repeat">
+                    <i id="repeat" class="bi bi-repeat"></i>
+                </button>
+
+                <button class="btn-main"><i class="bi bi-skip-backward-fill"></i></button>
+
+                <button onclick="playBtn()" id="playBtn" class="btn-play">
+                    <i class="bi bi-play-fill" id="playIcon"></i>
+                </button>
+
+                <button class="btn-main"><i class="bi bi-skip-forward-fill"></i></button>
+
+                <button class="btn-secondary" onclick="toggleSongList()">
+                    <i class="bi bi-list"></i>
+                </button>
+            </div>
+
+            <!-- Song List Overlay -->
+            <div id="songlist" class="songlist-container">
+                <div class="list-header">
+                    <span>Playlist</span>
+                    <button class="close-list" onclick="toggleSongList()">&times;</button>
+                </div>
+                <ul class="playlist">
+                    <li onclick="selectSong('src/multo.mp3')">
+                        <span class="glyphicon glyphicon-music"></span> Multo
+                    </li>
+                    <li onclick="selectSong('src/kalimutanKa.mp3')">
+                        <span class="glyphicon glyphicon-music"></span> Kalimutan Ka
+                    </li>
+                </ul>
             </div>
         </div>
-
-        
-
     </div>
 
-
-
-
-
-
-
-
-
-
-
+    <!-- Notification Popup -->
+    <div id="popup" class="popup-style">
+        <div id="popupContent"></div>
+    </div>
 
     <script src="script.js"></script>
 </body>
